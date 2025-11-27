@@ -1,0 +1,175 @@
+/*universal selector
+sets default for whole */
+*{
+    /* setting both margin and padding to 0 because html elements sometimes sneak in their own margin and padding but i want to control the spacing*/
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+    /* default sizing is content-box, border-box includes the padding and border in the width unlike content-box */
+   
+}
+body{
+    background: linear-gradient(to right, pink, rgb(246, 207, 246));
+}
+
+h1{
+    flex-shrink: 0;
+    margin-top:0.1em;
+    text-align: center;
+    color:black;
+    font-weight: 500;
+    font-size: 2.0rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);}
+.panda{
+    flex-shrink: 0;
+    width: 200px;
+    height: 200px;
+    align-content: center;
+    background-image: url('panda.png');
+    background-size: contain; /* fit the whole panda */
+    background-repeat: no-repeat;
+    background-position: center;
+   
+
+}
+.container{
+    margin-top: 20px;
+    width: 100%;
+    min-height: 100vh;
+    padding:10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.to-do-list{
+    width: 100%;
+    max-width:600px;
+    background: white;
+    margin: 25px auto 20px;
+    padding: 40px 30px 70px;
+    border-radius: 10px;
+    
+}
+.to-do-list h2 {
+    font-weight: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.note {
+  width: 30px;
+  height: 30px;
+}
+
+.row{
+     margin-top:10px;
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     background: rgba(200, 235, 246, 0.844);
+     border-radius: 30px;
+     padding-left: 25px;
+     margin-bottom: 25px;
+}
+
+input{
+    flex:1/* takes up remaining space */;
+    border:none;
+    outline:none;
+    background: transparent;
+    padding:10px;
+    font-weight: 15px;
+}
+
+button{
+    background: rgba(130, 218, 244, 0.844);
+    border:none;
+    outline:none;
+    padding: 16px 50px;
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+}
+button:hover{
+    background: rgba(89, 169, 193, 0.844);
+    color: black;
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+
+ul li{
+    list-style: none;
+    font-size: 17px;
+    padding:12px 8px 12px 50px;
+    user-select: none;
+    cursor: pointer;
+    position:relative
+}
+
+ul li::before{
+    content: "";
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-image: url(unchecked.jpg);
+    background-size: cover;
+    background-position: center;
+    top:12px;
+    left: 8px;
+}
+
+ul li.checked{
+    color:rgb(164, 155, 155);
+    text-decoration: line-through;
+}
+
+ul li.checked::before{
+    background-image: url(checked.jpg);
+}
+
+ul li span{
+    position: absolute;
+    right:0;
+    top:5px;
+    width:40px;
+    height: 40px;
+    font-size: 20px;
+    color: black;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+}
+
+ul li span:hover{
+    background: pink;
+}
+
+@media (max-width: 500px) {
+  .row {
+    flex-direction: column;
+    padding-left: 0px;
+  }
+
+  .row input {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .row button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 30px;
+  }
+}
+.panda {
+    width: min(50vw, 200px);
+    height: min(50vw, 200px);
+    flex-shrink: 0;
+}
